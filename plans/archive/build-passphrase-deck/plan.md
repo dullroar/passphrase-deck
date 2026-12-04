@@ -4,6 +4,17 @@ gist: "Read me when: you need to build, verify, or release the Passphrase Deck b
 
 # Build Passphrase Deck
 
+## Archive decision
+
+On 2026-12-04, the owner closed this plan and retired step 05. The build and
+offline release steps retain their recorded evidence. This closeout does not
+record a completed independent review, real-phone checks, or verification of
+the deployed bytes. This closeout did not run the production gate. This
+decision does not authorize a deployment or publication.
+
+Use the [release guide](../../../docs/release.md) for a future candidate. Do
+not resume this archived plan or carry its missing evidence forward as a pass.
+
 ## Approach
 
 Use plain HTML, CSS, JavaScript, and the Python standard library. Use one
@@ -40,12 +51,14 @@ product source distribution under the owner's control.
 | [04-offline-release](steps/04-offline-release.md) | Package and verify the offline release and prepare release instructions. | 03 |
 | [04a-single-file-release](steps/04a-single-file-release.md) | Build one self-contained `passphrase.html` with hash-based CSP. | 04 |
 | [04b-symbol-set](steps/04b-symbol-set.md) | Let the user choose the separator symbols. | 04a |
-| [05-production-verification](steps/05-production-verification.md) | Verify the reviewed release on the production host and record acceptance evidence. | 04b and operator handoff |
+| [05-production-verification](steps/05-production-verification.md) | Retired without running the production gate. | 04b and operator handoff |
 
 The steps run in order. Later steps use the accepted specification, reference
 fixtures, or release artifact from earlier steps.
 
 ## Operator handoff before step 05
+
+This section records the original handoff. It no longer starts a step.
 
 Use the [launch instructions](goal.md#launch-from-a-checkout-containing-this-plan)
 to stop after the design and again after offline release preparation.

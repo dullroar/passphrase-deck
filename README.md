@@ -12,10 +12,11 @@ analytics, or password history. A standard-library Python CLI is the
 reference implementation. The planned web address is
 `https://dullroar.com/passphrase.html`.
 
-The release is prepared. The independent review, the real-phone checks and
-the production check are still open. See the
-[implementation plan](plans/archive/build-passphrase-deck/plan.md) and the
-[release guide](docs/release.md).
+The initial build is complete. The
+[archived build plan](plans/archive/build-passphrase-deck/plan.md) closed
+without recording independent review, real-phone checks, or production
+verification. Use the [release guide](docs/release.md) to verify a future
+release candidate.
 
 ## Install and host
 
