@@ -11,9 +11,9 @@ touches:
   - plans/adversarial-review-changes/steps/06-guidance-docs.md
 lane: none
 gate: bash plans/adversarial-review-changes/acceptance/gate.sh 06
-claimed_by: ""
-claimed_at: ""
-evidence: "2026-12-04: bash plans/adversarial-review-changes/acceptance/gate.sh 06 -> gate passed: step 06 (59 unit tests OK, 107 browser tests passed, checks 01-06 ok). Numbers reproduced with scripts/check_feasibility.py, passphrase.py --truncation, and passphrase.py --truncation --max 128 --entropy 128. SPEC.md needed no change."
+claimed_by: claude opus
+claimed_at: "2026-12-05T01:26:08Z"
+evidence: gate passed 2026-12-05 (driver-verified)
 ---
 
 # Record the decisions and the guidance from the review in the documents
