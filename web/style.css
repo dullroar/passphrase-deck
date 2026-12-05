@@ -20,4 +20,9 @@ button:disabled { cursor: not-allowed; }
 .field.check input { width: 1.5rem; height: 1.5rem; }
 #policy-status { font-size: 1rem; opacity: 1; }
 #policy-status:empty { display: none; }
+#truncation { margin: 1rem 0; }
+#truncation summary { cursor: pointer; min-height: 2.75rem; display: list-item; }
+#truncation-table { border-collapse: collapse; }
+#truncation-table th, #truncation-table td { border: 1px solid currentColor; padding: 0.25rem 0.75rem; text-align: right; }
+#truncation-table th { text-align: left; }
 #policy-status[data-state="unsupported"], #policy-status[data-state="malformed"] { border: 2px solid #c01c28; padding: 0.5rem 0.75rem; font-weight: 600; }
