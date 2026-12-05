@@ -195,6 +195,14 @@ $('preset').addEventListener('click', () => {
   $('capitalize').checked = true;
   endSecret('Restrictive-site preset on: first letters are capitalized. The old passphrase is cleared. Deal again to apply it.');
 });
+// A script change of a value sends no input event, so call the functions here.
+// The preset changes only the maximum and the floor. It does not deal.
+$('preset-high').addEventListener('click', () => {
+  $('maximum').value = '128';
+  $('entropy').value = '128';
+  endSecret('High-security preset on: maximum length 128, entropy floor 128 bits. The old passphrase is cleared. Deal again to apply it.');
+  refreshPolicy();
+});
 $('symbols').addEventListener('input', checkSymbols);
 $('symbols-reset').addEventListener('click', () => {
   $('symbols').value = DEFAULT_SYMBOLS;
