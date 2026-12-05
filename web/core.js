@@ -162,6 +162,126 @@ export function preflight(words, { minimum, maximum, entropy, symbols = DEFAULT_
   }
 }
 
+// Silent truncation. See "Silent truncation" in SPEC.md. These functions read
+// no random source, hold no secret and make no request. They match
+// _shared_prefix_count and truncation_bits in python/passphrase.py.
+export const TRUNCATION_LIMITS = [8, 10, 12, 16, 20, 32, 64, 72];
+
+// Check the arguments. Return the symbols as an array. A bad limit or format
+// throws a plain Error, not a PolicyError.
+function checkTruncationArgs(symbols, limit, format) {
+  const list = validateSymbols(symbols);
+  if (!Number.isInteger(limit) || limit < 1 || limit > 128) {
+    throw new Error('truncation limit must be an integer from 1 to 128');
+  }
+  if (format !== 'readable' && format !== 'compact') {
+    throw new Error("truncation format must be 'readable' or 'compact'");
+  }
+  return list;
+}
+
+// The prefix table of one word list. It is built once and kept with the word
+// array as the key. Do not change a word array after its first use.
+const prefixTables = new WeakMap();
+
+function prefixTable(words) {
+  let table = prefixTables.get(words);
+  if (table) return table;
+  const known = new Set(words);
+  // True when a word has a hyphen and the part before it is a list word.
+  const ambiguous = words.some((word) => {
+    for (let i = word.indexOf('-'); i !== -1; i = word.indexOf('-', i + 1)) {
+      if (known.has(word.slice(0, i))) return true;
+    }
+    return false;
+  });
+  const lengths = [...new Set(words.map((w) => w.length))].sort((a, b) => a - b);
+  const longest = lengths.length ? lengths[lengths.length - 1] : 0;
+  const profiles = new Map();
+  // The distinct length profiles of the sets of words with equal first j
+  // characters. A profile is a list of [length, number of words] pairs.
+  const profilesFor = (j) => {
+    if (profiles.has(j)) return profiles.get(j);
+    const groups = new Map();
+    for (const word of words) {
+      if (word.length < j) continue;
+      const key = word.slice(0, j);
+      let group = groups.get(key);
+      if (!group) { group = new Map(); groups.set(key, group); }
+      group.set(word.length, (group.get(word.length) || 0n) + 1n);
+    }
+    const distinct = new Map();
+    for (const group of groups.values()) {
+      const profile = [...group].sort((a, b) => a[0] - b[0]);
+      distinct.set(profile.map(([size, quantity]) => `${size}:${quantity}`).join(','), profile);
+    }
+    const result = [...distinct.values()];
+    profiles.set(j, result);
+    return result;
+  };
+  table = { ambiguous, lengths, longest, profilesFor };
+  prefixTables.set(words, table);
+  return table;
+}
+
+// Return M as a BigInt: the size of the largest group of valid outputs with
+// equal first `limit` characters, for an explicit scheme.
+export function sharedPrefixCount(words, count, digits, minimum, maximum, symbols, limit, format) {
+  const list = checkTruncationArgs(symbols, limit, format);
+  const table = prefixTable(words);
+  if (list.includes('-') && table.ambiguous) {
+    throw new Error('truncation analysis needs an unambiguous prefix parse');
+  }
+  const suffix = completions(words, count, digits, minimum, maximum);
+  const n = BigInt(list.length);
+  const step = format === 'readable' ? 2 : 1;
+  const { lengths, longest } = table;
+  const scale = 10n ** BigInt(digits);
+  let best = 0n;
+  let reach = new Set([0]); // every total length of k words
+  for (let k = 0; k < count; k += 1) {
+    const tail = n ** BigInt(count - 1 - k) * scale;
+    for (const t of reach) {
+      // 1. The cut is in word k + 1, after j of its characters.
+      const j = limit - t - k * step;
+      if (j >= 0 && j <= longest) {
+        for (const profile of table.profilesFor(j)) {
+          let shared = 0n;
+          for (const [size, quantity] of profile) shared += quantity * suffix(count - k - 1, t + size);
+          const candidate = shared * tail;
+          if (candidate > best) best = candidate;
+        }
+      }
+      // 2. Readable format: the cut is after the symbol of gap k, before its space.
+      if (step === 2 && k >= 1 && limit === t + (k - 1) * 2 + 1) {
+        const candidate = suffix(count - k, t) * tail;
+        if (candidate > best) best = candidate;
+      }
+    }
+    const next = new Set();
+    for (const t of reach) for (const size of lengths) next.add(t + size);
+    reach = next;
+  }
+  // 3. The cut is in the digits, or after the end.
+  for (const t of reach) {
+    const seen = limit - t - (count - 1) * step;
+    if (seen >= 1 && suffix(0, t) !== 0n) {
+      const candidate = 10n ** BigInt(Math.max(0, digits - seen));
+      if (candidate > best) best = candidate;
+    }
+  }
+  return best;
+}
+
+// Return the whole bits of min-entropy that stay after a cut to the first
+// `limit` characters of the format. A bad policy throws PolicyError.
+export function truncationBits(words, { minimum, maximum, entropy, symbols = DEFAULT_SYMBOLS } = {}, limit, format) {
+  checkTruncationArgs(symbols, limit, format);
+  const { count, digits, outputs } = selectPolicy(words, minimum, maximum, entropy, symbols);
+  const shared = sharedPrefixCount(words, count, digits, minimum, maximum, symbols, limit, format);
+  return (outputs / shared).toString(2).length - 1;
+}
+
 export function unrank(words, count, digits, rank, suffix, capitalize = false, symbols = '_') {
   const list = validateSymbols(symbols);
   const base = BigInt(list.length);

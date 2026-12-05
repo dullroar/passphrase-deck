@@ -1,6 +1,6 @@
 ---
 id: 04-truncation-browser-core
-status: pending
+status: done
 depends_on: [03-truncation-python]
 touches:
   - web/core.js
@@ -10,7 +10,7 @@ lane: none
 gate: bash plans/adversarial-review-changes/acceptance/gate.sh 04
 claimed_by: ""
 claimed_at: ""
-evidence: ""
+evidence: "2026-12-04: bash plans/adversarial-review-changes/acceptance/gate.sh 04 passed. 97 browser tests passed (10 new in tests/browser/truncation.spec.js). check.mjs: ok 04 truncation analysis (browser core). The 144 real fixture values took about 0.2 s in Node."
 ---
 
 # Port the truncation analysis to the browser core
@@ -105,4 +105,4 @@ If you cannot finish, write "Resume notes" below. Keep the status `in_progress`.
 
 ## Resume notes
 
-(none)
+(none) The step is done.
