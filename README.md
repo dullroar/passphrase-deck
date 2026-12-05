@@ -177,4 +177,4 @@ python3 scripts/verify_release.py --self-test
 
 ## License
 
-See the [proprietary license](LICENSE).
+See the [MIT license](LICENSE).
