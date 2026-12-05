@@ -13,9 +13,9 @@ touches:
   - plans/adversarial-review-changes/steps/02-high-security-preset.md
 lane: none
 gate: bash plans/adversarial-review-changes/acceptance/gate.sh 02
-claimed_by: ""
-claimed_at: ""
-evidence: "2026-12-04: bash plans/adversarial-review-changes/acceptance/gate.sh 02 passed (87 browser tests passed, release self-test passed, acceptance checks 01 and 02 passed)."
+claimed_by: claude opus
+claimed_at: "2026-12-05T01:12:53Z"
+evidence: gate passed 2026-12-05 (driver-verified)
 ---
 
 # Add the high-security preset to the page
