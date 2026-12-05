@@ -10,9 +10,9 @@ touches:
   - plans/adversarial-review-changes/steps/03-truncation-python.md
 lane: none
 gate: bash plans/adversarial-review-changes/acceptance/gate.sh 03
-claimed_by: ""
-claimed_at: ""
-evidence: "2026-12-04: bash plans/adversarial-review-changes/acceptance/gate.sh 03 passed (59 Python tests, 87 browser tests, check.py and check.mjs steps 01 to 03 ok). All known answers match without change."
+claimed_by: claude opus
+claimed_at: "2026-12-05T01:17:24Z"
+evidence: gate passed 2026-12-05 (driver-verified)
 ---
 
 # Specify the truncation analysis and add it to the Python reference
