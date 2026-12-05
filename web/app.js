@@ -1,6 +1,6 @@
 import {
-  DEFAULT_SYMBOLS, DIGEST, PolicyError, digestHex, generate, parseWordlist, preflight,
-  validateSymbols,
+  DEFAULT_SYMBOLS, DIGEST, PolicyError, TRUNCATION_LIMITS, digestHex, generate, parseWordlist,
+  preflight, truncationBits, validateSymbols,
 } from './core.js';
 
 const $ = (id) => document.getElementById(id);
@@ -72,15 +72,44 @@ function readSettings() {
   };
 }
 
+// Show the bits that stay when a site silently cuts the password. The table
+// comes from the settings only. It holds no secret and reads no random source.
+function refreshTruncation(settings, valid) {
+  const box = $('truncation');
+  const body = $('truncation-table').tBodies[0];
+  body.replaceChildren();
+  if (valid && words) {
+    for (const limit of TRUNCATION_LIMITS) {
+      if (limit >= settings.maximum) continue;
+      const row = document.createElement('tr');
+      row.dataset.limit = String(limit);
+      const head = document.createElement('td');
+      head.textContent = String(limit);
+      row.append(head);
+      for (const format of FORMATS) {
+        const cell = document.createElement('td');
+        cell.dataset.format = format;
+        cell.textContent = String(truncationBits(words, settings, limit, format));
+        row.append(cell);
+      }
+      body.append(row);
+    }
+  }
+  box.hidden = body.rows.length === 0;
+}
+
 // Show the policy state before a deal. The check is pure. It uses no random
 // source. The state is named in words. Deal stays off unless the state is valid.
 function refreshPolicy() {
   const box = $('policy-status');
   if (!words) {
     $('deal').disabled = true;
+    refreshTruncation(null, false);
     return false;
   }
-  const result = preflight(words, readSettings());
+  const settings = readSettings();
+  const result = preflight(words, settings);
+  refreshTruncation(settings, result.state === 'valid');
   let text;
   if (result.state === 'valid') {
     const scheme = `${result.count} words, ${result.digits} digits`;
@@ -194,6 +223,14 @@ $('deal').addEventListener('click', deal);
 $('preset').addEventListener('click', () => {
   $('capitalize').checked = true;
   endSecret('Restrictive-site preset on: first letters are capitalized. The old passphrase is cleared. Deal again to apply it.');
+});
+// A script change of a value sends no input event, so call the functions here.
+// The preset changes only the maximum and the floor. It does not deal.
+$('preset-high').addEventListener('click', () => {
+  $('maximum').value = '128';
+  $('entropy').value = '128';
+  endSecret('High-security preset on: maximum length 128, entropy floor 128 bits. The old passphrase is cleared. Deal again to apply it.');
+  refreshPolicy();
 });
 $('symbols').addEventListener('input', checkSymbols);
 $('symbols-reset').addEventListener('click', () => {

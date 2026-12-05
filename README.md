@@ -53,13 +53,66 @@ header CSP is optional. The build output stays outside Git.
 
 ## Password-manager workflow
 
-1. Open the page and press Deal another pair.
-2. Press Reveal for the format you need, or press Copy.
-3. Paste it into the account form and into your password manager.
-4. Save one format only for each account. Both formats are the same secret.
-5. Reload or close the page. The page keeps no history.
+1. Open the page. Set the maximum length to the limit of the site and set the
+   entropy floor for the account (see "Choose an entropy floor").
+2. Read the policy status. It shows the words, the digits and the bits.
+3. Press Deal another pair. Take the first deal.
+4. Press Reveal for the format you need, or press Copy.
+5. Paste it into the account form and into your password manager.
+6. Save one format only for each account. Both formats are the same secret.
+7. Reload or close the page. The page keeps no history.
 
-The page does not clear the clipboard. Clear it yourself.
+The page does not clear the clipboard. Clear it yourself. Turn off clipboard
+history and clipboard synchronization on the device where you generate. See
+the "Clipboard" section of [SECURITY.md](SECURITY.md).
+
+## Choose an entropy floor
+
+The adversarial review of 2026-12-04 gave this guidance:
+
+| Account | Floor |
+| --- | --- |
+| Shopping and other low-value sites | 64 to 80 bits |
+| Social media | 80 bits or more |
+| Banking and financial accounts | 96 bits or more |
+| Primary email | 96 to 128 bits |
+| Code hosting and infrastructure administration | 96 to 128 bits |
+| Master password of a password manager | 128 bits |
+
+How the controls work:
+
+- The generator selects the scheme with the most outputs that the length
+  range permits. A larger maximum gives a longer and stronger passphrase.
+  The floor only refuses a policy that is too weak.
+- The policy status shows the words, the digits and the bits before a deal.
+  A user who wants a shorter result lowers the maximum.
+- The High-security preset sets the maximum length to 128 and the floor to
+  128. With the default symbols it gives ten words and 161 bits.
+- The table "Smallest maximum length for a floor" in
+  [docs/feasibility.md](docs/feasibility.md) gives the maximum length that
+  each floor needs.
+- Use a passkey or a hardware security key where a site supports it.
+
+This scale shows what the floors mean. It assumes an attacker who knows
+everything but the secret and makes 10 to the power 12 guesses each second.
+This is a very pessimistic assumption for a site that stores passwords
+correctly. The average time to find the passphrase is:
+
+- 64 bits: 107 days.
+- The default policy (73 bits): 200 years.
+- 80 bits: 19,000 years.
+- 96 bits: 1.3 billion years.
+
+## If a site cuts the password
+
+Some sites keep only the first characters of a password and do not say so.
+Then the entropy figure is not correct for that site. With the default symbols,
+a cut to 8 characters leaves 11 to 16 bits for the default policy and the
+High-security preset. Other settings can give different values. The truncation
+table in the page (open "If a site silently cuts the password") shows the bits
+that stay for the current settings. The CLI option `--truncation` prints the
+same values. Set the maximum length to the real limit of the site. See the
+"Silent truncation" section of [SECURITY.md](SECURITY.md).
 
 ## Compatibility mode
 
@@ -70,8 +123,16 @@ some of them. The default set is `.,#$_!?`. Use 1 to 32 different punctuation
 symbols. Do not use letters, digits or spaces. A hyphen is allowed. The CLI option is
 `--symbols`. Every deal puts one symbol from your set between each pair of
 words and ends with digits. Both formats meet the length range and the entropy
-floor of 64 bits. If a policy cannot be met, the page shows the conflict and
-a change that works. It never lowers the floor for you.
+floor that you set. The default floor is 64 bits. The number of words depends
+on the maximum length: a larger maximum gives more words. If a policy cannot
+be met, the page shows the conflict and a change that works. It never lowers
+the floor for you.
+
+Use the High-security preset for sites that accept long passwords. It sets
+the maximum length to 128 and the entropy floor to 128 bits. It changes no
+other setting and does not deal. Select Deal after the preset. With the
+default symbols, a deal gives 10 words, 2 digits and 161 bits. The CLI form
+is `python3 python/passphrase.py --max 128 --entropy 128`.
 
 If the browser blocks the Copy button (for example on a local file), use
 Reveal, select the text and copy it by hand.
@@ -85,7 +146,10 @@ loads, keeps nothing in storage and sends nothing.
 It does not protect against:
 
 - Hosted code that someone replaced. A browser runs the code it receives,
-  even over HTTPS. For high-value accounts use a verified offline copy.
+  even over HTTPS. If you do not control the host, use a verified offline
+  copy. See the owner decision in [SECURITY.md](SECURITY.md).
+- A site that silently cuts the password (see "If a site cuts the
+  password").
 - Browser extensions, clipboard readers, screen capture and device malware.
 - Phishing, and a site that stores or leaks your password.
 - A shoulder surfer when a value is revealed.

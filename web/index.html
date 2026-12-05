@@ -56,6 +56,18 @@
         strength is lower.</p>
     </section>
 
+    <details id="truncation" hidden>
+      <summary>If a site silently cuts the password</summary>
+      <p class="hint">Some sites keep only the first characters of a password
+        and do not tell you. The table gives the entropy that stays for the
+        current settings. Each figure is a lower bound. Set the maximum length
+        to the real limit of the site.</p>
+      <table id="truncation-table">
+        <thead><tr><th scope="col">Characters kept</th><th scope="col">Readable: bits left</th><th scope="col">Compact: bits left</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </details>
+
     <form id="settings" novalidate>
       <h2>Settings</h2>
       <p class="field">
@@ -82,6 +94,7 @@
       </p>
       <p id="symbols-error" role="alert" class="error" hidden></p>
       <p><button type="button" id="preset">Restrictive-site preset (capitalize)</button></p>
+      <p><button type="button" id="preset-high">High-security preset (128 bits, maximum length 128)</button></p>
       <p class="hint">Both formats meet the length range and the entropy floor.
         Each gap between words gets one symbol from your set. The digit count is fixed by the design.</p>
     </form>

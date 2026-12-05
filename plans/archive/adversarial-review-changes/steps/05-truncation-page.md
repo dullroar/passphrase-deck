@@ -1,6 +1,6 @@
 ---
 id: 05-truncation-page
-status: pending
+status: done
 depends_on: [04-truncation-browser-core]
 touches:
   - SPEC.md
@@ -11,9 +11,9 @@ touches:
   - plans/adversarial-review-changes/steps/05-truncation-page.md
 lane: none
 gate: bash plans/adversarial-review-changes/acceptance/gate.sh 05
-claimed_by: ""
-claimed_at: ""
-evidence: ""
+claimed_by: claude opus
+claimed_at: "2026-12-05T01:23:05Z"
+evidence: gate passed 2026-12-05 (driver-verified)
 ---
 
 # Show the truncation table in the page

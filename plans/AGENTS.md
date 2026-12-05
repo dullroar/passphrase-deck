@@ -19,8 +19,6 @@ Read the list. Open only the plans whose "Read me when" line matches your task.
 
 <!-- BEGIN GENERATED INDEX -->
 
-* [adversarial-review-changes/plan.md](./adversarial-review-changes/plan.md)
-  Read me when: you work on the changes from the adversarial review of 2026-12-04 (strongest scheme, eight-word and ten-word schemes, high-security preset, truncation analysis).
 * [for-each-plan/plan.md](./for-each-plan/plan.md)
   Read me when: you want to see the format of a plan. (Template only. Copy this folder to start a plan.)
 
