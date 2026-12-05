@@ -1,6 +1,6 @@
 ---
 id: 02-high-security-preset
-status: pending
+status: done
 depends_on: [01-scheme-selection]
 touches:
   - SPEC.md
@@ -15,7 +15,7 @@ lane: none
 gate: bash plans/adversarial-review-changes/acceptance/gate.sh 02
 claimed_by: ""
 claimed_at: ""
-evidence: ""
+evidence: "2026-12-04: bash plans/adversarial-review-changes/acceptance/gate.sh 02 passed (87 browser tests passed, release self-test passed, acceptance checks 01 and 02 passed)."
 ---
 
 # Add the high-security preset to the page

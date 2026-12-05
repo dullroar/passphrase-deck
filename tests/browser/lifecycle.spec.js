@@ -32,6 +32,7 @@ test('a change to each generation setting clears the secret', async ({ page }) =
     () => page.locator('#capitalize').check(),
     () => page.locator('#symbols').fill('%&'),
     () => page.locator('#preset').click(),
+    () => page.locator('#preset-high').click(),
     () => page.locator('#symbols-reset').click(),
   ];
   for (const change of changes) {

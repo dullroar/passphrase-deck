@@ -123,6 +123,13 @@ always an underscore. The user can edit the set of allowed symbols, because
 sites have their own odd rules. Symbols add entropy. The restrictive-site
 preset keeps its capitalization setting and does not change the set.
 
+Presets. The page has two presets. The restrictive-site preset turns
+capitalization on and changes nothing else. The High-security preset sets
+the maximum length to 128 and the entropy floor to 128 and changes nothing
+else. Each preset clears the secret and deals nothing. Each preset uses no
+random source. The page then runs the policy preflight. With the default
+symbols, the High-security preset gives 10 words, 2 digits and 161 bits.
+
 Design decision (2026-11-23, owner): many sites require a mix of upper and
 lower case letters. A first-letter rule is easy to enter on a phone. A random
 case rule is not.
@@ -193,6 +200,7 @@ its references to the secret. It also resets the DOM to the hidden state.
 | --- | --- |
 | A change to any generation setting | Clear. |
 | An invalid setting | Clear. Do not deal. |
+| A preset (restrictive-site or High-security) | Clear. Do not deal. |
 | A new deal | Clear the old secret first. |
 | A failed deal | Leave no secret. |
 | The tab becomes hidden (`visibilitychange`) | Clear. |

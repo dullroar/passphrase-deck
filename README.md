@@ -73,6 +73,12 @@ words and ends with digits. Both formats meet the length range and the entropy
 floor of 64 bits. If a policy cannot be met, the page shows the conflict and
 a change that works. It never lowers the floor for you.
 
+Use the High-security preset for sites that accept long passwords. It sets
+the maximum length to 128 and the entropy floor to 128 bits. It changes no
+other setting and does not deal. Select Deal after the preset. With the
+default symbols, a deal gives 10 words, 2 digits and 161 bits. The CLI form
+is `python3 python/passphrase.py --max 128 --entropy 128`.
+
 If the browser blocks the Copy button (for example on a local file), use
 Reveal, select the text and copy it by hand.
 
