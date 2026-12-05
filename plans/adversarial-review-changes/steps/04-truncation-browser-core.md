@@ -8,9 +8,9 @@ touches:
   - plans/adversarial-review-changes/steps/04-truncation-browser-core.md
 lane: none
 gate: bash plans/adversarial-review-changes/acceptance/gate.sh 04
-claimed_by: ""
-claimed_at: ""
-evidence: "2026-12-04: bash plans/adversarial-review-changes/acceptance/gate.sh 04 passed. 97 browser tests passed (10 new in tests/browser/truncation.spec.js). check.mjs: ok 04 truncation analysis (browser core). The 144 real fixture values took about 0.2 s in Node."
+claimed_by: claude opus
+claimed_at: "2026-12-05T01:20:26Z"
+evidence: gate passed 2026-12-05 (driver-verified)
 ---
 
 # Port the truncation analysis to the browser core
