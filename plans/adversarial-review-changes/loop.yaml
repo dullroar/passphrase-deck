@@ -1,0 +1,12 @@
+# Run settings for plan adversarial-review-changes.
+# The steps share files, so they run one at a time.
+jobs: 1
+max_attempts: 3
+step_timeout_minutes: 60
+gate_timeout_minutes: 15
+max_step_usd: 15
+max_usd: 100
+gate_shell: bash
+# The steps hold exact counting work for a password generator. Use the strong model.
+claude_model_standard: opus
+codex_effort_standard: high
