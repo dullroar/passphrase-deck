@@ -15,9 +15,9 @@ touches:
   - plans/adversarial-review-changes/steps/01-scheme-selection.md
 lane: none
 gate: bash plans/adversarial-review-changes/acceptance/gate.sh 01
-claimed_by: ""
-claimed_at: ""
-evidence: "2026-12-04: bash plans/adversarial-review-changes/acceptance/gate.sh 01 passed (42 Python tests, 80 browser tests, check.py and check.mjs step 01 ok)."
+claimed_by: claude opus
+claimed_at: "2026-12-05T01:11:06Z"
+evidence: gate passed 2026-12-05 (driver-verified)
 ---
 
 # Add the eight-word and ten-word schemes, and select the scheme with the most outputs
