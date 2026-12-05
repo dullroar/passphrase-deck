@@ -336,6 +336,17 @@ The public fixture `tests/fixtures/truncation.json` holds values for real
 policies and for tiny word lists. The tiny values come from an enumeration
 of every output.
 
+### The page
+
+The page shows the truncation table in a closed `details` block after the
+results. For a valid policy, the table has one row for each limit that is
+less than the maximum length, in the order of `TRUNCATION_LIMITS`. A row gives
+the bits that stay for the readable format and for the compact format. For a
+policy that is not valid, the page removes the rows and hides the block. The
+page updates the table at each setting change. The table comes from the
+settings only. It holds no secret and uses no randomness. It keeps nothing in
+storage, starts no timer and makes no request.
+
 ## Secret lifecycle
 
 The page holds a secret only in script memory. The page shows it in the DOM

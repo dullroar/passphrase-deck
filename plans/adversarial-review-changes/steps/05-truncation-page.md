@@ -1,6 +1,6 @@
 ---
 id: 05-truncation-page
-status: pending
+status: done
 depends_on: [04-truncation-browser-core]
 touches:
   - SPEC.md
@@ -13,7 +13,7 @@ lane: none
 gate: bash plans/adversarial-review-changes/acceptance/gate.sh 05
 claimed_by: ""
 claimed_at: ""
-evidence: ""
+evidence: "2026-12-04: bash plans/adversarial-review-changes/acceptance/gate.sh 05 passed (107 browser tests passed, including 10 new tests in truncation-page.spec.js; check.mjs: 05 truncation table (page) ok)."
 ---
 
 # Show the truncation table in the page
