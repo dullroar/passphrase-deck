@@ -1,6 +1,6 @@
 ---
 id: 06-guidance-docs
-status: pending
+status: done
 depends_on: [05-truncation-page]
 touches:
   - README.md
@@ -13,7 +13,7 @@ lane: none
 gate: bash plans/adversarial-review-changes/acceptance/gate.sh 06
 claimed_by: ""
 claimed_at: ""
-evidence: ""
+evidence: "2026-12-04: bash plans/adversarial-review-changes/acceptance/gate.sh 06 -> gate passed: step 06 (59 unit tests OK, 107 browser tests passed, checks 01-06 ok). Numbers reproduced with scripts/check_feasibility.py, passphrase.py --truncation, and passphrase.py --truncation --max 128 --entropy 128. SPEC.md needed no change."
 ---
 
 # Record the decisions and the guidance from the review in the documents
