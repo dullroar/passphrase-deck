@@ -1,6 +1,6 @@
 ---
 id: 07-independent-review
-status: pending
+status: done
 depends_on: [06-guidance-docs]
 agent: codex
 fallback: claude
@@ -29,9 +29,9 @@ touches:
   - plans/adversarial-review-changes/steps/07-independent-review.md
 lane: none
 gate: bash plans/adversarial-review-changes/acceptance/gate.sh 07
-claimed_by: ""
-claimed_at: ""
-evidence: ""
+claimed_by: codex cli-default
+claimed_at: "2026-12-05T01:37:05Z"
+evidence: gate passed 2026-12-05 (driver-verified)
 ---
 
 # Review the result of the plan against 12 items and record each result

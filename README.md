@@ -106,10 +106,11 @@ correctly. The average time to find the passphrase is:
 ## If a site cuts the password
 
 Some sites keep only the first characters of a password and do not say so.
-Then the entropy figure is not correct for that site. A cut to 8 characters
-leaves only 11 to 16 bits. The truncation table in the page (open "If a site
-silently cuts the password") shows the bits that stay for the current
-settings. The CLI option `--truncation` prints the
+Then the entropy figure is not correct for that site. With the default symbols,
+a cut to 8 characters leaves 11 to 16 bits for the default policy and the
+High-security preset. Other settings can give different values. The truncation
+table in the page (open "If a site silently cuts the password") shows the bits
+that stay for the current settings. The CLI option `--truncation` prints the
 same values. Set the maximum length to the real limit of the site. See the
 "Silent truncation" section of [SECURITY.md](SECURITY.md).
 
