@@ -190,6 +190,152 @@ For `unsupported`, it keeps the advice to raise the maximum or lower the
 target. The Deal button is off unless the state is `valid`. A deal that
 cannot run makes no secret.
 
+## Silent truncation
+
+Some destinations keep only the first characters of a password. They do not
+tell the user. The bit count of the preflight covers the full passphrase.
+The truncation analysis calculates the bits that stay after such a cut. The
+calculation is exact. It needs no randomness and holds no secret. It never
+calls the random source.
+
+### What the figure is
+
+The figure is a lower bound on the entropy that stays when a destination
+keeps only the first `limit` characters of the saved format. It is the
+min-entropy: the attacker makes the best possible guess.
+
+The figure does not cover a destination that changes the password in another
+way. For example, a destination can ignore case or remove symbols. Then the
+real strength can be lower than the figure.
+
+### Limits
+
+The limits are 8, 10, 12, 16, 20, 32, 64 and 72 characters
+(`TRUNCATION_LIMITS`):
+
+- Old password systems keep 8 characters.
+- 10, 12, 16 and 20 are common old limits of sites.
+- 32 and 64 are common limits today.
+- bcrypt reads only 72 bytes.
+
+### Definitions
+
+- An output has `count` words, `count - 1` gaps and `digits` digits. In the
+  compact format a gap is one symbol. In the readable format a gap is one
+  symbol and one space. The user saves one format for an account.
+- A cut to `limit` keeps the first `limit` characters of the saved format. An
+  output that is not longer than `limit` does not change.
+- `N` is the number of valid outputs of the selected scheme. Each output has
+  the probability `1 / N`.
+- Put the outputs into groups. Two outputs are in the same group when they are
+  equal after the cut. `M` is the size of the largest group.
+- One guess of the attacker is correct with a probability of at most `M / N`.
+  The min-entropy that stays is `log2(N / M)`. The figure is in whole bits:
+  the largest integer `b` with `M * 2**b <= N`. In Python this is
+  `(N // M).bit_length() - 1`.
+
+### The method for `M`
+
+The method does not enumerate the outputs. Let `step` be 2 for the readable
+format and 1 for the compact format. Let `n` be the number of symbols. Let
+`suffix(r, t)` be the count of the selection rule for the scheme and the
+policy: the number of ways to choose `r` more words when the words so far
+have the total length `t`.
+
+The cut is at one of three kinds of places. Calculate a candidate for each
+possible place. `M` is the largest candidate. If no output is valid, `M` is 0.
+
+1. **In a word, at its start or at its end.** `k` whole words are before the
+   cut (`0 <= k < count`). Their total length is `t`, and `t` is a sum of `k`
+   word lengths. Each of these words has its whole gap after it. Then
+   `j = limit - t - k * step` characters of the next word are before the cut,
+   with `0 <= j <=` the length of the longest word.
+   The outputs of one group have the same `k` words, the same `k` symbols and
+   the same `j` characters. The next word can be each list word that starts
+   with these `j` characters. A word of exactly `j` characters is one of them.
+   For a set `G` of all list words that have the same first `j` characters:
+
+   `candidate = (sum of suffix(count - k - 1, t + len(w)) for w in G) * n ** (count - 1 - k) * 10 ** digits`
+
+   Use the largest candidate of all sets `G`. With `j = 0` there is one set:
+   all words. Only the word lengths in `G` have an effect.
+2. **Readable format only: after the symbol of a gap and before its space.**
+   `k` whole words are before the cut (`1 <= k < count`), with the total
+   length `t`, with `k - 1` whole gaps and the symbol of gap `k`. Thus
+   `limit == t + (k - 1) * 2 + 1`.
+
+   `candidate = suffix(count - k, t) * n ** (count - 1 - k) * 10 ** digits`
+
+3. **In the digits, or after the end.** All words are before the cut. Their
+   total length `t` is valid (`suffix(0, t) == 1`). All gaps are before the
+   cut. `seen = limit - t - (count - 1) * step` digits are before the cut,
+   with `seen >= 1`.
+
+   `candidate = 10 ** max(0, digits - seen)`
+
+Capitalization does not change `M`. It changes the first letter of each word
+in a one-to-one way.
+
+At the same limit, `M` for the compact format is not larger than `M` for the
+readable format. The first `limit` compact characters fix the first `limit`
+readable characters. Thus the compact format keeps at least as many bits. A
+larger limit never keeps fewer bits.
+
+### The condition for the method
+
+The method assumes that a cut value splits into words and symbols in one way
+only. A symbol that is not a hyphen cannot be in a word, so it always splits
+the value. With a hyphen in the symbol set, a cut value can split in two ways
+only if a list word has a hyphen and the part before that hyphen is a list
+word. Example: `a` and `a-b`. Then the cut value `a-b` is the word `a-b`, and
+also the word `a`, the symbol `-` and the start of a word.
+
+The EFF list does not have such a word. Its hyphenated words are `drop-down`,
+`felt-tip`, `t-shirt` and `yo-yo`. `drop`, `felt`, `t` and `yo` are not list
+words.
+
+When the symbol set has a hyphen, the code checks this condition. If the list
+fails it, the code raises a `ValueError` with the text
+`truncation analysis needs an unambiguous prefix parse`. Without a hyphen in
+the symbol set, the method is exact for every list, and the code does not
+refuse.
+
+### Interface
+
+`python/passphrase.py` has these functions. They read no random source.
+
+- `_shared_prefix_count(words, count, digits, minimum, maximum, symbols, limit, fmt)`
+  returns `M` for an explicit scheme.
+- `truncation_bits(words, minimum, maximum, entropy, symbols, limit, fmt)`
+  calls `select_policy`, then returns the whole bits that stay for the
+  selected scheme. A malformed or unsupported policy raises `PolicyError`.
+
+`symbols` must pass `validate_symbols`. `limit` must be an `int` (not a
+`bool`) from 1 to 128. `fmt` must be `'readable'` or `'compact'`. A bad
+`limit` or `fmt` raises `ValueError`, not `PolicyError`.
+
+The command line option `--truncation` prints the table for the policy
+options and returns 0. It makes no passphrase. It ignores `--count` and
+`--capitalize`. With a bad policy it prints the error on stderr, prints
+nothing on stdout and returns 1. The output for the default policy is:
+
+```text
+scheme: 4 words, 6 digits, 73 bits
+limit readable compact
+8 15 16
+10 19 21
+12 24 26
+16 31 37
+20 41 47
+32 73 73
+64 73 73
+72 73 73
+```
+
+The public fixture `tests/fixtures/truncation.json` holds values for real
+policies and for tiny word lists. The tiny values come from an enumeration
+of every output.
+
 ## Secret lifecycle
 
 The page holds a secret only in script memory. The page shows it in the DOM

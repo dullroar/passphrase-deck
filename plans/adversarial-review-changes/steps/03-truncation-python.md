@@ -1,6 +1,6 @@
 ---
 id: 03-truncation-python
-status: pending
+status: done
 depends_on: [02-high-security-preset]
 touches:
   - SPEC.md
@@ -12,7 +12,7 @@ lane: none
 gate: bash plans/adversarial-review-changes/acceptance/gate.sh 03
 claimed_by: ""
 claimed_at: ""
-evidence: ""
+evidence: "2026-12-04: bash plans/adversarial-review-changes/acceptance/gate.sh 03 passed (59 Python tests, 87 browser tests, check.py and check.mjs steps 01 to 03 ok). All known answers match without change."
 ---
 
 # Specify the truncation analysis and add it to the Python reference
