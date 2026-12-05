@@ -236,7 +236,7 @@ The `devices` list needs one entry for `iOS Safari` and one for
    home-screen option. Record the mode and any operating-system limit.
    Emulator results can add to this evidence. They cannot replace it.
 4. Decide which source files and artifacts may be public. The repository
-   license is proprietary. The wordlist is CC BY 4.0 and needs attribution.
+   license is MIT. The wordlist is CC BY 4.0 and needs attribution.
    Publish only what you authorize.
 5. Copy the verified `passphrase.html` to the site root. Set the headers
    above. Do not link to it from an index page.
