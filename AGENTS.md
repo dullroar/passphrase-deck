@@ -2,14 +2,15 @@
 
 Passphrase Deck is a static browser app and a Python reference CLI for
 generating one passphrase in two formats. Follow the security requirements
-and acceptance gates in the [implementation plan](plans/archive/build-passphrase-deck/plan.md).
+in [SPEC.md](SPEC.md) and the procedures in the [release guide](docs/release.md).
+See the [archived build plan](plans/archive/build-passphrase-deck/plan.md)
+for the implementation record.
 
 This repository uses [repo-template](https://github.com/dullroar/repo-template)
 and [ralph-looper](https://github.com/dullroar/ralph-looper). Check both
 contracts before changing the repository structure or plan format.
 
-Run the initial implementation plan with Claude through Ralph. Use
-controlled test inputs for examples and test evidence. Keep generated
+Use controlled test inputs for examples and test evidence. Keep generated
 passphrases out of chat, agent prompts, logs, and test reports.
 
 ## Standing rules

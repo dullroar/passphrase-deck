@@ -1,7 +1,8 @@
 # Release guide
 
 This guide tells the operator how to build, check, review and host the
-Passphrase Deck release. It also lists what must happen before step 05.
+Passphrase Deck release. The initial build plan closed without production
+verification. Follow this guide when you verify a release candidate.
 
 ## What the build makes
 
@@ -179,8 +180,9 @@ DECK_SITE_URL=https://dullroar.com/passphrase.html npx --no-install playwright t
 
 ## Evidence file
 
-Step 05 reads `docs/release-evidence.json`. Write only sanitized facts. Use
-roles, not names. Never write a generated value. The file has four parts:
+The production verifier reads `docs/release-evidence.json`. Write only
+sanitized facts. Use roles, not names. Never write a generated value. The file
+has four parts:
 
 ```json
 {
@@ -238,8 +240,8 @@ The `devices` list needs one entry for `iOS Safari` and one for
    Publish only what you authorize.
 5. Copy the verified `passphrase.html` to the site root. Set the headers
    above. Do not link to it from an index page.
-6. Write `docs/release-evidence.json`. Run the production verifier. Start
-   step 05 only when all of this is complete.
+6. Write `docs/release-evidence.json`. Run the production verifier on the
+   deployed candidate before you record production verification as passed.
 
 ## Reproduce from source
 

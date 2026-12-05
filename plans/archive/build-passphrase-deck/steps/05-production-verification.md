@@ -1,6 +1,6 @@
 ---
 id: 05-production-verification
-status: pending
+status: retired
 depends_on: [04-offline-release, 04a-single-file-release, 04b-symbol-set]
 touches:
   - docs/release-evidence.json
@@ -8,10 +8,14 @@ touches:
   - plans/build-passphrase-deck/steps/05-production-verification.md
 lane: none
 gate: python3 scripts/verify_release.py --production https://dullroar.com/passphrase.html --evidence docs/release-evidence.json --manifest "$RALPH_WORK/release/release-manifest.json" && python3 scripts/check_context.py && git diff --check
-evidence: ""
+evidence: "2026-12-04: The owner closed the archived plan without running this gate. No acceptance evidence was recorded for independent review, real-phone checks, or the deployed artifact."
 ---
 
 # Verify the reviewed release on the production host
+
+The owner retired this step as part of the [archive decision](../plan.md#archive-decision).
+The instructions below record the original gate. Use the
+[release guide](../../../../docs/release.md) for future verification.
 
 Start after the [operator handoff](../plan.md#operator-handoff-before-step-05).
 Use sanitized operator evidence in `docs/release-evidence.json`. It must

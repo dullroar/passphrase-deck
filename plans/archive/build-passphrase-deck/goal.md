@@ -1,5 +1,8 @@
 # Build Passphrase Deck
 
+This plan is closed. See the [archive decision](./plan.md#archive-decision).
+The original execution instructions below are historical.
+
 ## Ralph loop prompt
 
 > Read `AGENTS.md`, this file, [plan.md](./plan.md), and the assigned step.
