@@ -1,6 +1,6 @@
 ---
 id: 04-truncation-browser-core
-status: pending
+status: done
 depends_on: [03-truncation-python]
 touches:
   - web/core.js
@@ -8,9 +8,9 @@ touches:
   - plans/adversarial-review-changes/steps/04-truncation-browser-core.md
 lane: none
 gate: bash plans/adversarial-review-changes/acceptance/gate.sh 04
-claimed_by: ""
-claimed_at: ""
-evidence: ""
+claimed_by: claude opus
+claimed_at: "2026-12-05T01:20:26Z"
+evidence: gate passed 2026-12-05 (driver-verified)
 ---
 
 # Port the truncation analysis to the browser core
@@ -105,4 +105,4 @@ If you cannot finish, write "Resume notes" below. Keep the status `in_progress`.
 
 ## Resume notes
 
-(none)
+(none) The step is done.
