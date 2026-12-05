@@ -46,7 +46,7 @@ test('real wordlist ranks match Python, with and without capitalization', () => 
     'import passphrase as p',
     'w = p.load_words()',
     'out = []',
-    'for min_, max_, ent in ((12, 32, 64), (12, 48, 80)):',
+    'for min_, max_, ent in ((12, 32, 64), (12, 48, 80), (12, 128, 128)):',
     '    c, d, n, s = p.select_policy(w, min_, max_, ent)',
     `    for r in ${JSON.stringify(ranks.map(String))}:`,
     '        for cap in (False, True):',
@@ -55,7 +55,7 @@ test('real wordlist ranks match Python, with and without capitalization', () => 
   ].join('\n');
   const python = JSON.parse(execFileSync('python3', ['-I', '-c', code], { encoding: 'utf8' }));
   const js = [];
-  for (const [min, max, ent] of [[12, 32, 64], [12, 48, 80]]) {
+  for (const [min, max, ent] of [[12, 32, 64], [12, 48, 80], [12, 128, 128]]) {
     const { count, digits, outputs, suffix } = selectPolicy(words, min, max, ent);
     for (const r of ranks) {
       for (const cap of [false, true]) {

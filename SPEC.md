@@ -3,7 +3,10 @@
 ## Status
 
 The default keeps the requested 12–32 character range and 64-bit floor.
-It uses six independent digits. Review the tradeoffs in
+With the default, the generator selects four words and six independent
+digits. Other policies can select a scheme with more words. Four schemes are
+supported, and the scheme with the most outputs is selected (see "Policy and
+formats"). Review the tradeoffs in
 [the feasibility analysis](docs/feasibility.md) before implementation.
 
 ## Wordlist
@@ -31,18 +34,50 @@ floor in bits. Accept minimum and maximum from 1 through 128 and entropy floors 
 values.
 Both output lengths must be within the inclusive bounds. Length is the
 number of ASCII characters, including spaces and punctuation. Reject a
-policy if neither supported scheme meets it. Report `POLICY_UNSUPPORTED`
-and suggest a larger maximum or lower target without reducing the configured
-floor. Never silently weaken the policy.
+policy if the selected scheme does not meet it (rule 4 below). Report
+`POLICY_UNSUPPORTED` and suggest a larger maximum or lower target without
+reducing the configured floor. Never silently weaken the policy.
 
-The supported schemes, in fixed priority order, are four words with six
-digits, then six words with two digits. Preflight counts the valid ordered
-word tuples for each scheme, multiplies by 10 to the digit count, multiplies
-by the symbol count raised to `count - 1`, and chooses
-the first scheme with at least 2 raised to the requested bit floor distinct
-outputs. With one symbol the counts are the same as in earlier versions. This choice is deterministic. The default is minimum 12, maximum 32,
-and 64 bits. Minimum 12, maximum 48, and 80 bits is also feasible. Do not
-claim that all other requests or all higher targets are feasible.
+The supported schemes, in fixed order, are:
+
+| Order | Words | Digits |
+| --- | --- | --- |
+| 1 | 4 | 6 |
+| 2 | 6 | 2 |
+| 3 | 8 | 2 |
+| 4 | 10 | 2 |
+
+Preflight selects the scheme with these rules:
+
+1. Use the four schemes in the fixed order above.
+2. For each scheme, count the outputs: the valid ordered word tuples, times
+   10 to the digit count, times the symbol count raised to `count - 1`.
+3. Select the scheme with the largest count. If two schemes have the same
+   count, select the earlier scheme in the fixed order.
+4. If the largest count is below 2 raised to the requested bit floor, the
+   policy is unsupported. The error is `POLICY_UNSUPPORTED`.
+
+With one symbol the counts of each scheme are the same as in earlier
+versions. This choice is deterministic. The default is minimum 12, maximum
+32, and 64 bits. It selects four words and six digits, as before. Minimum 12,
+maximum 48, and 80 bits selects eight words and two digits. Minimum 12,
+maximum 128, and 128 bits selects ten words and two digits. Do not claim that
+all other requests are feasible.
+
+A larger maximum never gives fewer outputs. The count of each scheme never
+falls when the maximum rises, and the selected scheme has the largest count. Thus a
+result uses the length that the maximum permits. A user who wants a shorter
+result lowers the maximum. The policy status shows the scheme and the bits
+before a deal.
+
+Design decision (2026-12-04, owner): the generator has four schemes and
+selects the scheme with the most outputs. Before, it had two schemes and
+selected the first scheme that met the floor. A review found two faults in
+the old rule. First, a larger maximum length could give a weaker result. With
+the default symbols and a floor of 80 bits, a maximum of 37 gave 81 bits, but
+a maximum of 48 gave 80 bits. Second, the settings accepted a floor of 128
+bits, but no scheme could meet it. Ten words make a floor of 128 bits
+possible for every valid symbol set.
 
 A symbol set is a string of 1 to 32 distinct symbols. The default is
 `.,#$_!?` in that order. Each symbol must be a printable ASCII punctuation
@@ -135,7 +170,9 @@ It returns one of three states:
 
 `bits` is the exact whole number of bits of the output count (the floor of
 its base-2 logarithm). It is never below the entropy floor. The scheme order
-and the error codes do not change. Python and JavaScript must return the same
+and the error codes do not change. The selected scheme can change when a
+setting changes, because the scheme with the most outputs wins. Python and
+JavaScript must return the same
 state, code, scheme and bit count for the same settings. The shared table
 `tests/fixtures/preflight.json` tests this.
 

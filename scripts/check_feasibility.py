@@ -6,7 +6,7 @@ from itertools import product
 from math import log2
 from verify_wordlist import load_words
 
-SCHEMES = ((4, 6), (6, 2))
+SCHEMES = ((4, 6), (6, 2), (8, 2), (10, 2))
 
 
 def count_sequences(length_counts, words, digits, minimum, maximum):
@@ -23,12 +23,19 @@ def count_sequences(length_counts, words, digits, minimum, maximum):
 
 
 def choose(lengths, minimum, maximum, bits):
+    """Return the scheme with the most outputs (one symbol), or None below the floor.
+
+    On an equal count, the earlier scheme wins.
+    """
+    best = None
     for words, digits in SCHEMES:
         count = count_sequences(lengths, words, digits, minimum, maximum)
         outputs = count * 10**digits
-        if outputs >= 2**bits:
-            return words, digits, count, outputs
-    return None
+        if best is None or outputs > best[3]:
+            best = (words, digits, count, outputs)
+    if best is None or best[3] < 2**bits:
+        return None
+    return best
 
 
 def self_test():
@@ -59,7 +66,7 @@ def main():
     self_test()
     lengths = Counter(map(len, load_words()))
     print('length counts:', ', '.join(f'{k}:{v}' for k, v in sorted(lengths.items())))
-    for minimum, maximum, bits in ((12, 32, 64), (12, 48, 80), (12, 12, 80)):
+    for minimum, maximum, bits in ((12, 32, 64), (12, 48, 80), (12, 128, 128), (12, 12, 80)):
         result = choose(lengths, minimum, maximum, bits)
         if result is None:
             print(f'{minimum}-{maximum}, {bits} bits: impossible for supported schemes')
@@ -68,7 +75,8 @@ def main():
             print(f'{minimum}-{maximum}, {bits} bits: {words} words, {digits} digits; '
                   f'{count} word tuples; {outputs} outputs; {log2(outputs):.6f} bits')
     assert choose(lengths, 12, 32, 64)[:2] == (4, 6)
-    assert choose(lengths, 12, 48, 80)[:2] == (6, 2)
+    assert choose(lengths, 12, 48, 80)[:2] == (8, 2)
+    assert choose(lengths, 12, 128, 128)[:2] == (10, 2)
     assert choose(lengths, 12, 12, 80) is None
     print('exhaustive fixture and policy checks passed')
 

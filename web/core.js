@@ -2,7 +2,7 @@
 // It has no dependency and makes no network request.
 
 export const DIGEST = 'addd35536511597a02fa0a9ff1e5284677b8883b83e986e43f15a3db996b903e';
-export const SCHEMES = [[4, 6], [6, 2]];
+export const SCHEMES = [[4, 6], [6, 2], [8, 2], [10, 2]];
 export const MAX_DRAWS = 128;
 export const DEFAULT_SYMBOLS = '.,#$_!?';
 export const MAX_SYMBOLS = 32;
@@ -96,14 +96,21 @@ function validBounds(minimum, maximum, entropy) {
     minimum >= 1 && minimum <= maximum && maximum <= 128 && entropy >= 64 && entropy <= 128;
 }
 
-function trySelect(words, minimum, maximum, entropy, symbolCount) {
-  for (const [count, digits] of SCHEMES) {
+// Select the scheme with the most outputs. On an equal count, the earlier
+// scheme wins. Return null when the largest count is below threshold (a BigInt).
+export function selectScheme(words, schemes, minimum, maximum, threshold, symbolCount) {
+  let best = null;
+  for (const [count, digits] of schemes) {
     const suffix = completions(words, count, digits, minimum, maximum);
     const outputs = suffix(count, 0) * 10n ** BigInt(digits) *
       BigInt(symbolCount) ** BigInt(count - 1);
-    if (outputs >= 1n << BigInt(entropy)) return { count, digits, outputs, suffix };
+    if (best === null || outputs > best.outputs) best = { count, digits, outputs, suffix };
   }
-  return null;
+  return best === null || best.outputs < threshold ? null : best;
+}
+
+function trySelect(words, minimum, maximum, entropy, symbolCount) {
+  return selectScheme(words, SCHEMES, minimum, maximum, 1n << BigInt(entropy), symbolCount);
 }
 
 // Find a nearby change that keeps the entropy floor, then one that lowers it.

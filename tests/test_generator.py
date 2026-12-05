@@ -46,8 +46,11 @@ class GeneratorTests(unittest.TestCase):
     def test_policy_and_bounds(self):
         count, digits, outputs, _ = generator.select_policy(self.words, 12, 32, 64, '_')
         self.assertEqual((count, digits, outputs), (4, 6, 36742626714313000000))
+        # The six-word count is unchanged, but eight words now give more outputs.
+        self.assertEqual(generator._completions(self.words, 6, 2, 12, 48)(6, 0) * 100,
+                         1767490168328080038268500)
         self.assertEqual(generator.select_policy(self.words, 12, 48, 80, '_')[:3],
-                         (6, 2, 1767490168328080038268500))
+                         (8, 2, 49359581451032606173404900))
         # The default set has 7 symbols. Each of the count - 1 gaps adds a factor of 7.
         self.assertEqual(generator.select_policy(self.words, 12, 32, 64)[:3],
                          (4, 6, 36742626714313000000 * 7 ** 3))

@@ -1,6 +1,6 @@
 ---
 id: 01-scheme-selection
-status: pending
+status: done
 depends_on: []
 touches:
   - SPEC.md
@@ -15,9 +15,9 @@ touches:
   - plans/adversarial-review-changes/steps/01-scheme-selection.md
 lane: none
 gate: bash plans/adversarial-review-changes/acceptance/gate.sh 01
-claimed_by: ""
-claimed_at: ""
-evidence: ""
+claimed_by: claude opus
+claimed_at: "2026-12-05T01:11:06Z"
+evidence: gate passed 2026-12-05 (driver-verified)
 ---
 
 # Add the eight-word and ten-word schemes, and select the scheme with the most outputs

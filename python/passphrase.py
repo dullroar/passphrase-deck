@@ -13,7 +13,7 @@ import sys
 
 WORDLIST = Path(__file__).resolve().parent.parent / 'data' / 'eff_large_wordlist.txt'
 DIGEST = 'addd35536511597a02fa0a9ff1e5284677b8883b83e986e43f15a3db996b903e'
-SCHEMES = ((4, 6), (6, 2))
+SCHEMES = ((4, 6), (6, 2), (8, 2), (10, 2))
 DEFAULT_SYMBOLS = '.,#$_!?'
 ALLOWED_SYMBOLS = frozenset(string.punctuation)
 MAX_SYMBOLS = 32
@@ -79,18 +79,32 @@ def _completions(words, count, digits, minimum, maximum):
     return suffix
 
 
+def _select_scheme(words, schemes, minimum, maximum, threshold, symbol_count):
+    """Return (count, digits, outputs, suffix) for the scheme with the most outputs.
+
+    On an equal count, the earlier scheme wins. Return None when the largest
+    count is below threshold.
+    """
+    best = None
+    for count, digits in schemes:
+        suffix = _completions(words, count, digits, minimum, maximum)
+        outputs = suffix(count, 0) * 10 ** digits * symbol_count ** (count - 1)
+        if best is None or outputs > best[2]:
+            best = (count, digits, outputs, suffix)
+    if best is None or best[2] < threshold:
+        return None
+    return best
+
+
 def select_policy(words, minimum, maximum, entropy, symbols=DEFAULT_SYMBOLS):
     if (any(type(value) is not int for value in (minimum, maximum, entropy)) or
             not 1 <= minimum <= maximum <= 128 or not 64 <= entropy <= 128):
         raise PolicyError('invalid policy bounds')
     symbol_count = len(validate_symbols(symbols))
-    for count, digits in SCHEMES:
-        suffix = _completions(words, count, digits, minimum, maximum)
-        tuples = suffix(count, 0)
-        outputs = tuples * 10 ** digits * symbol_count ** (count - 1)
-        if outputs >= 1 << entropy:
-            return count, digits, outputs, suffix
-    raise PolicyError('POLICY_UNSUPPORTED: increase maximum or lower entropy target')
+    selected = _select_scheme(words, SCHEMES, minimum, maximum, 1 << entropy, symbol_count)
+    if selected is None:
+        raise PolicyError('POLICY_UNSUPPORTED: increase maximum or lower entropy target')
+    return selected
 
 
 def preflight(words, minimum, maximum, entropy, symbols=DEFAULT_SYMBOLS):

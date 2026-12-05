@@ -22,9 +22,9 @@
   },
   "expect": {
    "state": "valid",
-   "count": 4,
-   "digits": 6,
-   "bits": 80
+   "count": 8,
+   "digits": 2,
+   "bits": 105
   }
  },
  {
@@ -77,8 +77,10 @@
    "symbols": ".,#$_!?"
   },
   "expect": {
-   "state": "unsupported",
-   "code": "POLICY_UNSUPPORTED"
+   "state": "valid",
+   "count": 10,
+   "digits": 2,
+   "bits": 161
   }
  },
  {
@@ -223,6 +225,266 @@
   "expect": {
    "state": "malformed",
    "code": "SYMBOLS_INVALID"
+  }
+ },
+ {
+  "settings": {
+   "minimum": 12,
+   "maximum": 32,
+   "entropy": 64,
+   "symbols": "_"
+  },
+  "expect": {
+   "state": "valid",
+   "count": 4,
+   "digits": 6,
+   "bits": 64
+  }
+ },
+ {
+  "settings": {
+   "minimum": 12,
+   "maximum": 34,
+   "entropy": 64,
+   "symbols": ".,#$_!?"
+  },
+  "expect": {
+   "state": "valid",
+   "count": 4,
+   "digits": 6,
+   "bits": 75
+  }
+ },
+ {
+  "settings": {
+   "minimum": 12,
+   "maximum": 35,
+   "entropy": 64,
+   "symbols": ".,#$_!?"
+  },
+  "expect": {
+   "state": "valid",
+   "count": 6,
+   "digits": 2,
+   "bits": 77
+  }
+ },
+ {
+  "settings": {
+   "minimum": 12,
+   "maximum": 37,
+   "entropy": 80,
+   "symbols": ".,#$_!?"
+  },
+  "expect": {
+   "state": "valid",
+   "count": 6,
+   "digits": 2,
+   "bits": 81
+  }
+ },
+ {
+  "settings": {
+   "minimum": 12,
+   "maximum": 40,
+   "entropy": 64,
+   "symbols": ".,#$_!?"
+  },
+  "expect": {
+   "state": "valid",
+   "count": 6,
+   "digits": 2,
+   "bits": 86
+  }
+ },
+ {
+  "settings": {
+   "minimum": 12,
+   "maximum": 43,
+   "entropy": 64,
+   "symbols": ".,#$_!?"
+  },
+  "expect": {
+   "state": "valid",
+   "count": 8,
+   "digits": 2,
+   "bits": 91
+  }
+ },
+ {
+  "settings": {
+   "minimum": 12,
+   "maximum": 44,
+   "entropy": 64,
+   "symbols": ".,#$_!?"
+  },
+  "expect": {
+   "state": "valid",
+   "count": 8,
+   "digits": 2,
+   "bits": 94
+  }
+ },
+ {
+  "settings": {
+   "minimum": 12,
+   "maximum": 48,
+   "entropy": 80,
+   "symbols": "_"
+  },
+  "expect": {
+   "state": "valid",
+   "count": 8,
+   "digits": 2,
+   "bits": 85
+  }
+ },
+ {
+  "settings": {
+   "minimum": 12,
+   "maximum": 55,
+   "entropy": 64,
+   "symbols": ".,#$_!?"
+  },
+  "expect": {
+   "state": "valid",
+   "count": 10,
+   "digits": 2,
+   "bits": 117
+  }
+ },
+ {
+  "settings": {
+   "minimum": 12,
+   "maximum": 56,
+   "entropy": 64,
+   "symbols": ".,#$_!?"
+  },
+  "expect": {
+   "state": "valid",
+   "count": 10,
+   "digits": 2,
+   "bits": 120
+  }
+ },
+ {
+  "settings": {
+   "minimum": 12,
+   "maximum": 64,
+   "entropy": 64,
+   "symbols": ".,#$_!?"
+  },
+  "expect": {
+   "state": "valid",
+   "count": 10,
+   "digits": 2,
+   "bits": 138
+  }
+ },
+ {
+  "settings": {
+   "minimum": 12,
+   "maximum": 72,
+   "entropy": 96,
+   "symbols": ".,#$_!?"
+  },
+  "expect": {
+   "state": "valid",
+   "count": 10,
+   "digits": 2,
+   "bits": 149
+  }
+ },
+ {
+  "settings": {
+   "minimum": 12,
+   "maximum": 128,
+   "entropy": 128,
+   "symbols": ".,#$_!?"
+  },
+  "expect": {
+   "state": "valid",
+   "count": 10,
+   "digits": 2,
+   "bits": 161
+  }
+ },
+ {
+  "settings": {
+   "minimum": 12,
+   "maximum": 128,
+   "entropy": 128,
+   "symbols": "_"
+  },
+  "expect": {
+   "state": "valid",
+   "count": 10,
+   "digits": 2,
+   "bits": 135
+  }
+ },
+ {
+  "settings": {
+   "minimum": 12,
+   "maximum": 128,
+   "entropy": 128,
+   "symbols": "!\"#$%&'()*+,-./:;<=>?@[\\]^_`{|}~"
+  },
+  "expect": {
+   "state": "valid",
+   "count": 10,
+   "digits": 2,
+   "bits": 180
+  }
+ },
+ {
+  "settings": {
+   "minimum": 100,
+   "maximum": 128,
+   "entropy": 128,
+   "symbols": ".,#$_!?"
+  },
+  "expect": {
+   "state": "valid",
+   "count": 10,
+   "digits": 2,
+   "bits": 141
+  }
+ },
+ {
+  "settings": {
+   "minimum": 12,
+   "maximum": 12,
+   "entropy": 80,
+   "symbols": ".,#$_!?"
+  },
+  "expect": {
+   "state": "unsupported",
+   "code": "POLICY_UNSUPPORTED"
+  }
+ },
+ {
+  "settings": {
+   "minimum": 12,
+   "maximum": 51,
+   "entropy": 128,
+   "symbols": ".,#$_!?"
+  },
+  "expect": {
+   "state": "unsupported",
+   "code": "POLICY_UNSUPPORTED"
+  }
+ },
+ {
+  "settings": {
+   "minimum": 102,
+   "maximum": 128,
+   "entropy": 64,
+   "symbols": ".,#$_!?"
+  },
+  "expect": {
+   "state": "unsupported",
+   "code": "POLICY_UNSUPPORTED"
   }
  }
 ]
