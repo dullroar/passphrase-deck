@@ -29,9 +29,9 @@ touches:
   - plans/adversarial-review-changes/steps/07-independent-review.md
 lane: none
 gate: bash plans/adversarial-review-changes/acceptance/gate.sh 07
-claimed_by: ""
-claimed_at: ""
-evidence: "2026-12-04: bash plans/adversarial-review-changes/acceptance/gate.sh 07 passed. All 12 review items pass. 60 Python tests and 107 browser tests pass. Corrected the scope of the eight-character truncation example and added a regression test."
+claimed_by: codex cli-default
+claimed_at: "2026-12-05T01:37:05Z"
+evidence: gate passed 2026-12-05 (driver-verified)
 ---
 
 # Review the result of the plan against 12 items and record each result
