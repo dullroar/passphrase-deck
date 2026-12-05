@@ -1,6 +1,6 @@
 ---
 id: 01-scheme-selection
-status: pending
+status: done
 depends_on: []
 touches:
   - SPEC.md
@@ -17,7 +17,7 @@ lane: none
 gate: bash plans/adversarial-review-changes/acceptance/gate.sh 01
 claimed_by: ""
 claimed_at: ""
-evidence: ""
+evidence: "2026-12-04: bash plans/adversarial-review-changes/acceptance/gate.sh 01 passed (42 Python tests, 80 browser tests, check.py and check.mjs step 01 ok)."
 ---
 
 # Add the eight-word and ten-word schemes, and select the scheme with the most outputs
