@@ -76,8 +76,9 @@ bits. N = 1024 loses 10 bits. Take the first deal.
 
 Some sites keep only the first characters of a password and do not say so.
 bcrypt reads only 72 bytes. The entropy figure covers the full passphrase. A
-cut can leave much less. For example, a cut to 8 characters leaves 11 to 16
-bits. Do these steps:
+cut can leave much less. With the default symbols, a cut to 8 characters
+leaves 11 to 16 bits for the default policy and the High-security preset.
+Other settings can give different values. Do these steps:
 
 1. Set the maximum length to the real limit of the site. Then the page makes
    no value that the site must cut.

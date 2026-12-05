@@ -119,9 +119,10 @@ Reproduce the values with `python3 python/passphrase.py --truncation` and
 | 64 | 73 | 73 | 91 | 100 |
 | 72 | 73 | 73 | 104 | 114 |
 
-A passphrase of words has few bits in each character. A cut to 8 characters
-leaves 11 to 16 bits. A longer passphrase does not help against a cut: the
-preset keeps fewer bits at 8 characters than the default. The compact format
+A passphrase of words has few bits in each character. In this table, a cut
+to 8 characters leaves 11 to 16 bits. Other settings can give different values.
+A longer passphrase does not help against a cut: the preset keeps fewer bits
+at 8 characters than the default. The compact format
 keeps the same or more bits than the readable format, because it has no
 spaces. A cut also removes the digits first, because the digits are at the
 end. When the limit is at least the length of the value, the full bits stay.

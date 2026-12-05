@@ -317,6 +317,25 @@ class RealListTests(unittest.TestCase):
         self.assertTrue(any('-' in word for case in data['tiny'] for word in case['words']))
 
 
+class DocumentationTests(unittest.TestCase):
+    def test_eight_character_example_names_its_policies(self):
+        words = generator.load_words()
+        examples = [generator.truncation_bits(words, 12, maximum, floor, DEFAULT, 8, fmt)
+                    for maximum, floor in ((32, 64), (128, 128))
+                    for fmt in ('readable', 'compact')]
+        self.assertEqual((min(examples), max(examples)), (11, 16))
+        # This policy is a counterexample to an unqualified 11-to-16-bit claim.
+        for fmt in ('readable', 'compact'):
+            self.assertGreater(generator.truncation_bits(words, 12, 48, 80, DEFAULT, 8, fmt), 16)
+        for name in ('README.md', 'SECURITY.md'):
+            paragraphs = (ROOT / name).read_text().split('\n\n')
+            example = next(text for text in paragraphs if '11 to 16' in text)
+            with self.subTest(document=name):
+                self.assertIn('default symbols', example)
+                self.assertIn('default policy', example)
+                self.assertIn('High-security preset', example)
+
+
 class CommandLineTests(unittest.TestCase):
     def test_default_table(self):
         self.assertEqual(run_main(['--truncation']), (0, DEFAULT_TABLE, ''))
