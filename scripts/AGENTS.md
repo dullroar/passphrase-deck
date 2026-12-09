@@ -27,6 +27,8 @@ Read the list. Run only the scripts whose "Run me when" line matches your task.
   Run me when: I cloned a repository, or the hooks are missing (check with --check).
 * [package_release.py](./package_release.py)
   Run me when: I need to build the versioned static and offline release files.
+* [plan_preflight.py](./plan_preflight.py)
+  Run me when: I wrote or changed a plan, before its first run, and in CI.
 * [prit-01-check.sh](./prit-01-check.sh)
   Run me when: the user says "PR it" or runs /prit, as the first step, and again after you commit, discard or stash.
 * [prit-02-push.sh](./prit-02-push.sh)
