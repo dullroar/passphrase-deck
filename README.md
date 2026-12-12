@@ -178,3 +178,5 @@ python3 scripts/verify_release.py --self-test
 ## License
 
 See the [MIT license](LICENSE).
+
+Some ideas here were taken from [Ponytail](https://github.com/DietrichGebert/ponytail) with great gratitude.
