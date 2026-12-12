@@ -21,6 +21,45 @@ passphrases out of chat, agent prompts, logs, and test reports.
 4. **Do not push, publish or force-push** without authorization from the user. When the user says "PR it" or runs `/prit`, that is authorization to push the current branch, open a PR, merge it and delete the merged branch (see `docs/prit.md`). It does not cover other branches, force-push or a new remote.
 5. User instructions come first. If sources conflict, use this order: user, this file, the named plan, `docs/`, `memory/`, code and tests, old notes.
 
+<!-- BEGIN SHARED IMPLEMENTATION RULE -->
+## Implementation rule
+
+Before planning or changing code, confirm the need and trace the callers and data. Choose a solution in this order: existing repository code, standard library or platform features, installed dependencies, then a small complete implementation. Justify each new dependency, abstraction or option with a current requirement. Remove obsolete code when the contract permits it. Preserve security, accessibility, validation, error handling, correctness and effective tests.
+<!-- END SHARED IMPLEMENTATION RULE -->
+
+## Test maintenance
+
+Before adding a test, find the existing assertion owner and compare the input,
+observable result and execution boundary. Keep separate Python and JavaScript
+references, controlled random-source checks, real browser and isolated storage
+and offline contexts, and release checks. Do not replace exhaustive ranks or
+independent oracles with samples. Load common immutable fixture metadata once
+per process or isolated worker. Give each test its own mutable state. Do not
+use a global cache across file changes. If a longer-lived cache is needed, test
+refresh after replacement, changed content or validation, missing files and
+tampering. Keep tests of invalid inputs independent.
+
+Before retiring an assertion, map it to a retained assertion with the same
+invariant, inputs, behavior and boundary. Update every affected requirement
+and gate link. Keep a scratch negative probe and run the full applicable gates.
+Record the exact base and candidate commit IDs, working tree state, commands,
+results and any skipped checks. A skip, missing result or stale result is not a
+pass. Confirm every required hosted check against the exact candidate. Check
+artifact status and contents where a gate requires an artifact. Do not infer
+success from an upload step alone. Follow the release guide for manual device,
+deployment and publication evidence.
+
+For the full local product path, run `python3 scripts/verify_wordlist.py`,
+`python3 -m unittest discover -s tests -p 'test_*.py'`, and in `tests/browser`
+run `npm ci`, `npx --no-install playwright install --with-deps chromium`,
+`npm audit --audit-level=high`, and `npm test`. Then run
+`python3 scripts/verify_release.py --self-test` and
+`python3 scripts/check_context.py` at the repository root. Use a disposable
+environment for dependencies. Run the context workflow's tracked secret guard,
+plan preflight and pinned controls profile as well; run the range guard for a
+pull request. The workflows define exact commands, event conditions and artifact
+behavior. Do not publish or deploy as part of these local checks.
+
 ## Directory structure
 
 Every repository has these directories. Add other directories when the project needs them.

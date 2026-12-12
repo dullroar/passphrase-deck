@@ -10,8 +10,8 @@ Reduce repeated parsing, fixture construction and equivalent assertions where th
 
 Default branch `main`. These entries come from the tracked tree. Confirm branch protection, exact checks, timings and the complete local inventory in step 01.
 
-- [.github/workflows/context.yml](../../.github/workflows/context.yml) runs on pull_request, push, workflow_dispatch with jobs context. Entry points include `python3 scripts/secret_guard.py --tracked`, `python3 scripts/secret_guard.py --range "$BASE_SHA..$HEAD_SHA"`, `python3 scripts/plan_preflight.py --all`.
-- [.github/workflows/test.yml](../../.github/workflows/test.yml) runs on pull_request, push with jobs product. Entry points include `python3 scripts/verify_wordlist.py`, `npm test`, `python3 scripts/verify_release.py --self-test`, `python3 scripts/check_context.py`.
+- [.github/workflows/context.yml](../../../.github/workflows/context.yml) runs on pull_request, push, workflow_dispatch with jobs context. Entry points include `python3 scripts/secret_guard.py --tracked`, `python3 scripts/secret_guard.py --range "$BASE_SHA..$HEAD_SHA"`, `python3 scripts/plan_preflight.py --all`.
+- [.github/workflows/test.yml](../../../.github/workflows/test.yml) runs on pull_request, push with jobs product. Entry points include `python3 scripts/verify_wordlist.py`, `npm test`, `python3 scripts/verify_release.py --self-test`, `python3 scripts/check_context.py`.
 
 Compare `tests/fixtures/parity.json`, `tests/fixtures/exhaustive.json`, `tests/test_exhaustive.py` and `tests/browser/exhaustive.spec.js`. Keep one source per vector or invariant and load it once per process. Trace repeated wordlist validation and browser startup using the existing Playwright fixtures. Retain isolated browser contexts for storage and offline checks.
 

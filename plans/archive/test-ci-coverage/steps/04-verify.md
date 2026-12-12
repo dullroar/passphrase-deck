@@ -1,13 +1,13 @@
 ---
 id: 04-verify
-status: pending
+status: done
 depends_on: [03-guidance]
 touches:
   - "plans/test-ci-coverage/records/verification.md"
 lane: none
 gate: "test -s plans/test-ci-coverage/records/verification.md && python3 scripts/plan_preflight.py --all && git diff --check && python3 scripts/verify_wordlist.py && python3 -m unittest discover -s tests -p \"test_*.py\" && python3 scripts/verify_release.py --self-test"
 requirements: [R4]
-evidence: ""
+evidence: "Three paired complete local product gates with 72 equal Python IDs, 59 matching subtests, 107 exact Chromium IDs, audit, release and control checks. Preliminary exact hosted context/product and report schema, revision and seven checks match. See records/verification.md."
 ---
 
 # Prove coverage and pipeline parity
