@@ -1,0 +1,7 @@
+# Independent review
+
+A fresh read-only Terra reviewer considered base `06fea11726aece8d4a0fb059839322d346982cf0` and fixed head `a92fb290b526089f92cac31e4ad00d8e6d508c72` against R1 through R3. The operator provided the fixed tree, diff, profiling scripts, synthetic evidence and hosted baseline metadata. The reviewer ran no tests and used no network or publication credentials. The operator separately checked the shared rule, read-only review skills and Ponytail acknowledgment against the local template.
+
+The reviewer found no material issue. The scoped fixture measurements support keeping the existing test setups. Both independent implementations, the actual Chromium lifecycle and offline paths, the dependency audit, release self-test, protected controls and artifact upload stay in place. The sandbox-only focused profile does not stand in for a browser run. The paired full product tests and the exact current GitHub checks follow in step 04.
+
+The reviewer flagged missing retained output for the two reported scratch mutations. The operator reran each original fixture and mutated fixture against the retained test. The originals passed. Each numeric mutation caused its expected fixture-equality assertion to fail with exit status 1. The operator saved case identities and outcomes in `negative-probe-summary.log` outside Git. The operator also inspected the baseline `controls-report` and verified its repository revision, `ci` profile and seven passed checks. The reviewer accepted the measured no-change scope in one round.
