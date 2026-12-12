@@ -27,10 +27,6 @@ Ranges were 23.01–23.47 and 22.87–23.46 seconds. Population variances were 0
 
 An independent unittest result harness on both clean clones recorded 72 methods, 59 subtests, zero subtest failures and zero skips on each. Method and subtest IDs matched after normalizing the checkout root only. This comparison covers Python subtests; the 107 browser case comparison uses Playwright collection. Raw pair, collection, audit, guard and subtest logs remain in the execution scratch directory outside Git.
 
-## Hosted evidence
-
-PENDING: operator will record exact candidate run attempts, checkout revision, check results and controls report content.
-
 ## Hosted implementation candidate
 
 [PR #18](https://github.com/dullroar/passphrase-deck/pull/18) had base `06fea11726aece8d4a0fb059839322d346982cf0`, implementation head `ec8f1881e67195a2f063f14a2ff56b8433e3bb3d` and synthetic candidate `e64098b4442b79830a707dd3022abc171d1bbb72`. The candidate had the recorded base and head parents and its tree matched the head tree.
