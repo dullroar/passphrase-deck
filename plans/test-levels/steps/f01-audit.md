@@ -45,4 +45,7 @@ If you cannot finish, write "Resume notes" below. Keep the status `in_progress`.
 
 ## Resume notes
 
-(none)
+- Working revision: base commit 004e5d33780af0a0dae03edf0b416aa844199f14 (index regeneration commit).
+- Audit command: `python3 -I <runner>/plans/test-scheduling/pilot/audit.py --target . --suite-cmd "<chain in the record>" ...`. Result: pass, 3 runs, 72 equal IDs, median 25.5 s.
+- First audit used `--with-deps` and failed in all runs (exit 1; `sudo` needs a password). Second audit dropped `--with-deps`. Both named in the record notes.
+- Skipped: context.yml commands (secret guard, controls profile). Reason: not part of the suite command. Risk: none for this step. Next verification: f02-declare.
