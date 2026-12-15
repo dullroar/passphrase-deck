@@ -1,6 +1,6 @@
 ---
 id: f01-audit
-status: pending
+status: done
 depends_on: []
 touches:
   - plans/test-levels/records/audit.md
@@ -9,9 +9,9 @@ touches:
 lane: none
 requirements: [R1]
 gate: test -s plans/test-levels/records/audit.md && grep -Eq '^base-commit: [0-9a-f]{40}$' plans/test-levels/records/audit.md && grep -q '^ci-command: ' plans/test-levels/records/audit.md && grep -Eq '^run-3-seconds: [0-9.]+$' plans/test-levels/records/audit.md && (grep -q '^result: pass$' plans/test-levels/records/audit.md || grep -q '^report-split: yes$' plans/test-levels/records/audit.md) && (test ! -f scripts/build_indexes.py || python3 scripts/build_indexes.py --check) && python3 scripts/plan_preflight.py plans/test-levels && (test ! -f scripts/check_context.py || python3 scripts/check_context.py) && git diff --check
-claimed_by: ""
-claimed_at: ""
-evidence: ""
+claimed_by: claude cli-default
+claimed_at: "2026-12-15T16:42:53Z"
+evidence: gate passed 2026-12-15 at tree e63bae3f2094 (driver-verified)
 ---
 
 # Audit the base state and the test IDs
@@ -45,4 +45,7 @@ If you cannot finish, write "Resume notes" below. Keep the status `in_progress`.
 
 ## Resume notes
 
-(none)
+- Working revision: base commit 004e5d33780af0a0dae03edf0b416aa844199f14 (index regeneration commit).
+- Audit command: `python3 -I <runner>/plans/test-scheduling/pilot/audit.py --target . --suite-cmd "<chain in the record>" ...`. Result: pass, 3 runs, 72 equal IDs, median 25.5 s.
+- First audit used `--with-deps` and failed in all runs (exit 1; `sudo` needs a password). Second audit dropped `--with-deps`. Both named in the record notes.
+- Skipped: context.yml commands (secret guard, controls profile). Reason: not part of the suite command. Risk: none for this step. Next verification: f02-declare.
