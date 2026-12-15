@@ -1,6 +1,6 @@
 ---
 id: f02-declare
-status: pending
+status: done
 depends_on: [f01-audit]
 touches:
   - test-levels.toml
@@ -13,7 +13,7 @@ requirements: [R2]
 gate: test -s test-levels.toml && python3 tests/test_levels_parity.py && ! grep -q 'levels.regression' test-levels.toml && grep -q '^validator: ok$' plans/test-levels/records/declare.md && grep -q '^full-level: passed$' plans/test-levels/records/declare.md && (grep -q '^ids-equal-to-audit: yes$' plans/test-levels/records/declare.md || (grep -q '^ids: none$' plans/test-levels/records/declare.md && grep -q '^ids-reason: .' plans/test-levels/records/declare.md)) && grep -q '^verdict: fresh$' plans/test-levels/records/declare.md && grep -Eq '^runner-commit: [0-9a-f]{40}$' plans/test-levels/records/declare.md && (test ! -f scripts/build_indexes.py || python3 scripts/build_indexes.py --check) && python3 scripts/plan_preflight.py plans/test-levels && (test ! -f scripts/check_context.py || python3 scripts/check_context.py) && git diff --check
 claimed_by: ""
 claimed_at: ""
-evidence: ""
+evidence: "Gate passed on 2026-12-15. Declaration commit 5dfa198ec051a6b72e3b334ec00f56a86a51644f. Details in plans/test-levels/records/declare.md."
 ---
 
 # Declare the full level and check the head
@@ -50,4 +50,6 @@ If you cannot finish, write "Resume notes" below. Keep the status `in_progress`.
 
 ## Resume notes
 
-(none)
+- Working revision: `5dfa198ec051a6b72e3b334ec00f56a86a51644f` (declaration and parity test). A later commit adds the records.
+- Commands and results: validator `levels: ok`; full check `CHECK PASSED` (25.4 s); ID compare exit 0 (72 before, 77 after, 5 new parity tests); evidence status `verdict fresh`; parity test 5 tests OK; plan preflight 0 errors.
+- Skipped: hosted CI on the exact head (next: read the hosted `test` result); `context.yml` commands (next: hosted `context` workflow). See `records/declare.md`.
